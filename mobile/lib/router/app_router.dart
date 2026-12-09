@@ -1,26 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../providers/auth_provider.dart';
-import '../widgets/app_text_field.dart';
+import '../screens/login_screen.dart';
+import '../screens/register_screen.dart';
+import '../screens/splash_screen.dart';
+import '../screens/welcome_screen.dart';
 
 GoRouter buildRouter(AuthProvider auth) {
   return GoRouter(
-    initialLocation: '/',
+    initialLocation: '/splash',
     routes: [
       GoRoute(
-        path: '/',
+        path: '/splash',
+        builder: (context, state) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: '/welcome',
+        builder: (context, state) => const WelcomeScreen(),
+      ),
+      GoRoute(
+        path: '/login',
+        builder: (context, state) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: '/register',
+        builder: (context, state) => const RegisterScreen(),
+      ),
+      GoRoute(
+        path: '/home',
         builder: (context, state) => const Scaffold(
-          body: Padding(
-            padding: EdgeInsets.all(24),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                AppTextField(label: 'Email'),
-                SizedBox(height: 16),
-                AppTextField(label: 'Lozinka', obscureText: true),
-              ],
-            ),
-          ),
+          body: Center(child: Text('Početna (uskoro)')),
         ),
       ),
     ],
